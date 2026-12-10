@@ -1,0 +1,21 @@
+[Unit]
+Description=Alertas de emergência/divergência de voos TAP via Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tapalerts
+Group=tapalerts
+EnvironmentFile=/etc/tap-alerts/config.env
+ExecStart=/usr/bin/python3 /opt/tap-alerts/tap_alerts.py
+Restart=always
+RestartSec=30
+StateDirectory=tap-alerts
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
